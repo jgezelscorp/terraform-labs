@@ -34,3 +34,9 @@ variable "tags" {
     "owner"       = "User1-56081316@LODSPRODMCA.onmicrosoft.com"
   }
 }
+
+variable "lawname" {
+  description = "LogAnalytics Workspace name"
+  type        = string
+  default     = "law-demo-dev"
+}
