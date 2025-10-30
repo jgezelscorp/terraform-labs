@@ -26,3 +26,11 @@ variable "saname" {
   type        = string
   default     = "youshouldpickaname"
 }
+
+variable "tags" {
+  type = map(string)
+  default = {
+    "environment" = "lab",
+    "owner"       = "User1-56081316@LODSPRODMCA.onmicrosoft.com"
+  }
+}

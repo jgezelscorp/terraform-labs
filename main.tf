@@ -3,12 +3,13 @@ module "resource_group" {
   version  = "0.2.1"
   location = var.location
   name     = var.rg_name
+  tags     = var.tags
 }
 
 module "virtual_network" {
-  source  = "Azure/avm-res-network-virtualnetwork/azurerm"
-  version = "0.9.2"
-
+  source              = "Azure/avm-res-network-virtualnetwork/azurerm"
+  version             = "0.9.2"
+  tags                = var.tags
   address_space       = ["10.0.0.0/16"]
   location            = var.location
   resource_group_name = module.resource_group.name
@@ -23,9 +24,9 @@ module "virtual_network" {
 }
 
 module "private_dns_zone" {
-  source  = "Azure/avm-res-network-privatednszone/azurerm"
-  version = "0.4.0"
-
+  source      = "Azure/avm-res-network-privatednszone/azurerm"
+  version     = "0.4.0"
+  tags        = var.tags
   domain_name = "privatelink.blob.core.windows.net"
   parent_id   = module.resource_group.resource_id
   virtual_network_links = {
@@ -39,6 +40,7 @@ module "private_dns_zone" {
 module "storage_account" {
   source              = "Azure/avm-res-storage-storageaccount/azurerm"
   version             = "0.6.3"
+  tags                = var.tags
   location            = var.location
   name                = var.saname
   resource_group_name = module.resource_group.name
