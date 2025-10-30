@@ -8,3 +8,9 @@ variable "location" {
   type        = string
   default     = "canadacentral"
 }
+
+variable "vnet_name" {
+  description = "Azure Vnet Name"
+  type        = string
+  default     = "vnet-without-name"
+}
