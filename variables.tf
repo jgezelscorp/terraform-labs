@@ -14,3 +14,15 @@ variable "vnet_name" {
   type        = string
   default     = "vnet-without-name"
 }
+
+variable "subnet_prefix" {
+  description = "Subnet Prefix"
+  type        = string
+  default     = "10.72.0.0/24"
+}
+
+variable "saname" {
+  description = "Name of the Storage Account"
+  type        = string
+  default     = "youshouldpickaname"
+}

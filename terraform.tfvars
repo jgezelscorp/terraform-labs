@@ -1,3 +1,5 @@
-rg_name   = "rg-demo"
-location  = "canadacentral"
-vnet_name = "demo_vnet"
+rg_name       = "rg-demo"
+location      = "canadacentral"
+vnet_name     = "demo_vnet"
+subnet_prefix = "10.72.0.0/24"
+saname        = "sajgestorageterraf"
